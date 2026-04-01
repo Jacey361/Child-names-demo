@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>儿童识字小报生成器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>儿童识字小报生成器</h1>
+
+    <!-- 步骤 1：输入 -->
+    <section class="step" id="step1">
+      <h2>第一步：输入主题</h2>
+      <div class="form-group">
+        <label for="theme">主题/场景</label>
+        <input type="text" id="theme" placeholder="如：超市、医院、公园" list="theme-suggestions">
+        <datalist id="theme-suggestions">
+          <option value="超市">
+          <option value="医院">
+          <option value="公园">
+          <option value="学校">
+          <option value="餐厅">
+          <option value="图书馆">
+          <option value="动物园">
+          <option value="家庭">
+        </datalist>
+      </div>
+      <div class="form-group">
+        <label for="title">小报标题</label>
+        <input type="text" id="title" placeholder="如：《走进超市》《快乐医院》">
+      </div>
+      <button id="generateBtn" class="btn primary">生成提示词</button>
+    </section>
+
+    <!-- 步骤 2：提示词预览 -->
+    <section class="step" id="step2" style="display:none;">
+      <h2>第二步：提示词预览</h2>
+      <p class="hint">你可以修改提示词内容，然后点击生成图片</p>
+      <textarea id="promptPreview" rows="20"></textarea>
+      <div class="button-row">
+        <button id="regenerateBtn" class="btn secondary">重新生成</button>
+        <button id="generateImageBtn" class="btn primary">生成图片</button>
+      </div>
+    </section>
+
+    <!-- 步骤 3：生成结果 -->
+    <section class="step" id="step3" style="display:none;">
+      <h2>第三步：生成结果</h2>
+      <div id="status" class="status"></div>
+      <div id="imageContainer" style="display:none;">
+        <img id="resultImage" alt="生成的小报">
+        <a id="downloadLink" class="btn secondary" download>下载图片</a>
+      </div>
+      <button id="restartBtn" class="btn secondary">重新开始</button>
+    </section>
+
+    <!-- API Key 设置 -->
+    <section class="settings">
+      <details>
+        <summary>API 设置</summary>
+        <div class="form-group">
+          <label for="apiKey">API Key</label>
+          <input type="password" id="apiKey" placeholder="输入你的 Kie AI API Key">
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="prompt-generator.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
